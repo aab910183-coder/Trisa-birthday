@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time to Make a Wish ✨</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#fff;
+  overflow:hidden;
+}
+
+/* MAIN WRAPPER */
+.container{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+
+  /* 🔥 THIS IS THE KEY */
+  padding-top:110px;   /* ⬅️ সবকিছু নিচে নামানো */
+  padding-left:15px;
+  padding-right:15px;
+}
+
+/* TEXT */
+h2{
+  color:#ff4d88;
+  font-size:26px;
+}
+
+p{
+  color:#555;
+  font-size:14px;
+  margin-top:6px;
+}
+
+/* SPACE */
+.spacer{
+  height:30px;
+}
+
+/* GIF / IMAGE */
+.gif-box img{
+  width:92%;
+  max-height:260px;
+  object-fit:contain;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:25px;
+  width:92%;
+  padding:15px;
+  background:#ff4d88;
+  color:white;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  font-weight:bold;
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  top:-10px;
+  width:8px;
+  height:8px;
+  animation:fall 3s linear infinite;
+}
+
+@keyframes {
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Time to Make a Wish ✨</h2>
+  <p>Close your eyes and make your birthday wish 🌠</p>
+
+  <div class="spacer"></div>
+
+  <!-- 🔁 YOUR BIG CENTER GIF -->
+  <div class="gif-box">
+    <img src="wish.gif">
+  </div>
+
+  <button class="btn" onclick="location.href='page5.html'">
+    I've Made My Wish 💖
+  </button>
+
+</div>
+
+<script>
+for(let i=0;i<25;i++){
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"%";
+  c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+  c.style.animationDelay=Math.random()*3+"s";
+  document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>

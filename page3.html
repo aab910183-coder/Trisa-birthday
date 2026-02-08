@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It's Cake Time 🎂</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(#fff1f5,#ffe4ec);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:90%;
+  max-width:380px;
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.12);
+  position:relative;
+}
+
+h2{
+  color:#ff4d88;
+  margin-bottom:8px;
+}
+
+p{
+  font-size:14px;
+  color:#666;
+}
+
+/* CAKE AREA */
+.cake-box{
+  position:relative;
+  width:220px;
+  height:190px;
+  margin:25px auto;
+  touch-action:none;
+}
+
+/* GIF */
+.cake-gif{
+  position:absolute;
+  top:-10px;
+  right:-10px;
+  width:45px;
+  animation:float 2s infinite ease-in-out;
+}
+
+.cake-gif img{
+  width:100%;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+
+/* Candle */
+.candle{
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:8px;
+  height:38px;
+  background:#ff4d88;
+  border-radius:4px;
+  z-index:3;
+}
+
+.flame{
+  position:absolute;
+  top:-14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:12px;
+  height:16px;
+  background:orange;
+  border-radius:50%;
+  animation:flicker 0.5s infinite alternate;
+}
+
+/* Cake */
+.cake-top{
+  position:absolute;
+  top:34px;
+  width:100%;
+  height:34px;
+  background:#fff2df;
+  border-radius:50%;
+  border:2px solid #c89b6d;
+}
+
+.cake-body{
+  position:absolute;
+  top:52px;
+  width:100%;
+  height:95px;
+  background:#c97c5d;
+  border:2px solid #b06a4a;
+  border-top:none;
+  border-radius:0 0 22px 22px;
+}
+
+/* Draw line */
+canvas{
+  position:absolute;
+  top:52px;
+  left:0;
+  z-index:2;
+}
+
+/* Result */
+.success{
+  display:none;
+  margin-top:10px;
+  color:#ff4d88;
+  font-weight:bold;
+}
+
+.btn{
+  display:none;
+  margin-top:15px;
+  padding:12px 30px;
+  background:#ff4d88;
+  color:#fff;
+  text-decoration:none;
+  border-radius:25px;
+  font-weight:bold;
+}
+
+@keyframes flicker{
+  from{transform:translateX(-50%) scale(1);}
+  to{transform:translateX(-50%) scale(1.2);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>It's Cake Time 🎂</h2>
+  <p>Cut the cake naturally with your finger ✂️</p>
+
+  <div class="cake-box" id="cakeBox">
+
+    <!-- GIF -->
+    <div class="cake-gif">
+      <img src="cake.gif">
+    </div>
+
+    <div class="candle"><div class="flame"></div></div>
+
+    <div class="cake-top"></div>
+    <div class="cake-body"></div>
+
+    <canvas id="cutCanvas" width="220" height="95"></canvas>
+  </div>
+
+  <div class="success" id="success">🎉 Perfect Cut! 🎉</div>
+  <a href="page4.html" class="btn" id="next">Continue 💕</a>
+</div>
+
+<script>
+const canvas = document.getElementById("cutCanvas");
+const ctx = canvas.getContext("2d");
+let drawing=false, cutDone=false;
+let startX=0, startY=0;
+
+function getPos(e){
+  const r = canvas.getBoundingClientRect();
+  const t = e.touches ? e.touches[0] : e;
+  return {x:t.clientX-r.left, y:t.clientY-r.top};
+}
+
+canvas.addEventListener("touchstart",start);
+canvas.addEventListener("mousedown",start);
+canvas.addEventListener("touchmove",draw);
+canvas.addEventListener("mousemove",draw);
+canvas.addEventListener("touchend",end);
+canvas.addEventListener("mouseup",end);
+
+function start(e){
+  if(cutDone) return;
+  drawing=true;
+  const p=getPos(e);
+  startX=p.x; startY=p.y;
+}
+
+function draw(e){
+  if(!drawing||cutDone) return;
+  const p=getPos(e);
+  ctx.strokeStyle="red";
+  ctx.lineWidth=3;
+  ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(startX,startY);
+  ctx.lineTo(p.x,p.y);
+  ctx.stroke();
+  startX=p.x; startY=p.y;
+}
+
+function end(){
+  if(!drawing) return;
+  drawing=false;
+  cutDone=true;
+  document.getElementById("success").style.display="block";
+  document.getElementById("next").style.display="inline-block";
+}
+</script>
+
+</body>
+</html>

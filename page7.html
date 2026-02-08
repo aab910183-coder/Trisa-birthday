@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Sweet Memories 💕</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:linear-gradient(#fff1f5,#ffe4ec);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:90%;
+  max-width:380px;
+  background:#fff;
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  text-align:center;
+}
+
+h2{
+  color:#ff4d88;
+  margin-bottom:6px;
+}
+
+.sub{
+  font-size:13px;
+  color:#777;
+  margin-bottom:12px;
+}
+
+/* SLIDER */
+.slider{
+  position:relative;
+  overflow:hidden;
+  border-radius:15px;
+}
+
+.slides{
+  display:flex;
+  transition:transform 0.5s ease;
+}
+
+.slide{
+  min-width:100%;
+  position:relative;
+}
+
+.slide img.photo{
+  width:100%;
+  border-radius:15px;
+}
+
+/* CORNER GIF */
+.corner-gif{
+  position:absolute;
+  top:6px;
+  right:6px;
+  width:38px;
+  animation:float 2s infinite ease-in-out;
+}
+
+.corner-gif img{
+  width:100%;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+
+/* CONTROLS */
+.controls{
+  display:flex;
+  justify-content:space-between;
+  margin-top:12px;
+}
+
+.btn{
+  padding:10px 18px;
+  background:#ff4d88;
+  color:#fff;
+  border:none;
+  border-radius:20px;
+  font-size:14px;
+}
+
+/* NEXT BUTTON */
+.next-wrap{
+  margin-top:15px;
+}
+
+.next-btn{
+  width:100%;
+  padding:12px;
+  background:#ff4d88;
+  color:#fff;
+  border:none;
+  border-radius:25px;
+  font-weight:bold;
+  font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Our Sweet Memories 💕</h2>
+  <div class="sub">Swipe or tap to relive moments</div>
+
+  <!-- SOUND -->
+  <audio id="sound" src="swipe.mp3"></audio>
+
+  <!-- SLIDER -->
+  <div class="slider" id="slider">
+    <div class="slides" id="slides">
+
+      <!-- IMAGE 1 -->
+      <div class="slide">
+        <img src="photo1.jpg" class="photo">
+        <div class="corner-gif">
+          <img src="gif1.gif">
+        </div>
+      </div>
+
+      <!-- IMAGE 2 -->
+      <div class="slide">
+        <img src="photo2.jpg" class="photo">
+        <div class="corner-gif">
+          <img src="gif2.gif">
+        </div>
+      </div>
+
+      <!-- IMAGE 3 -->
+      <div class="slide">
+        <img src="photo3.jpg" class="photo">
+        <div class="corner-gif">
+          <img src="gif3.gif">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="prev()">◀ Prev</button>
+    <button class="btn" onclick="next()">Next ▶</button>
+  </div>
+
+  <div class="next-wrap">
+    <button class="next-btn" onclick="location.href='page8.html'">
+      Next Surprise 💌
+    </button>
+  </div>
+
+</div>
+
+<script>
+let index = 0;
+const slides = document.getElementById("slides");
+const sound = document.getElementById("sound");
+const total = slides.children.length;
+
+function playSound(){
+  sound.currentTime = 0;
+  sound.play().catch(()=>{});
+}
+
+function update(){
+  slides.style.transform = `translateX(-${index * 100}%)`;
+  playSound();
+}
+
+function next(){
+  if(index < total - 1){
+    index++;
+    update();
+  }
+}
+
+function prev(){
+  if(index > 0){
+    index--;
+    update();
+  }
+}
+
+/* Swipe support */
+let startX = 0;
+
+document.getElementById("slider").addEventListener("touchstart",e=>{
+  startX = e.touches[0].clientX;
+});
+
+document.getElementById("slider").addEventListener("touchend",e=>{
+  let endX = e.changedTouches[0].clientX;
+  if(startX - endX > 50) next();
+  if(endX - startX > 50) prev();
+});
+</script>
+
+</body>
+</html>

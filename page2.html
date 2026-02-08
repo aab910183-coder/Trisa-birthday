@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter 💌</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(#fff1f5,#ffe4ec);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI', sans-serif;
+}
+
+.container{
+  width:90%;
+  max-width:400px;
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2{
+  color:#ff4d88;
+  margin-bottom:5px;
+}
+
+.sub{
+  font-size:13px;
+  color:#888;
+  margin-bottom:20px;
+}
+
+/* ENVELOPE */
+.envelope{
+  width:100%;
+  height:160px;
+  background:#ffd6e5;
+  border-radius:12px;
+  position:relative;
+  cursor:pointer;
+  overflow:hidden;
+}
+
+.flap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:80px;
+  background:#ffb3cd;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transition:0.6s;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+  transform-origin:top;
+}
+
+.tap{
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  font-size:12px;
+  color:#555;
+}
+
+/* LETTER PAPER */
+.letter{
+  display:none;
+  margin-top:20px;
+  padding:20px;
+  background:#fffdf7;
+  border-radius:10px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+  border:1px solid #f1d5b8;
+  animation:slideUp 1s ease;
+  font-family:'Comic Sans MS', 'Segoe Script', cursive;
+}
+
+.letter h3{
+  color:#ff4d88;
+  margin-bottom:10px;
+  font-family:'Segoe UI', sans-serif;
+}
+
+.letter p{
+  font-size:15px;
+  line-height:1.8;
+  color:#444;
+  text-align:left;
+}
+
+.sign{
+  margin-top:15px;
+  color:#ff4d88;
+  text-align:right;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 28px;
+  background:#ff4d88;
+  color:white;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:bold;
+  font-family:'Segoe UI', sans-serif;
+}
+
+@keyframes slideUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>A Birthday Love Letter ❤️</h2>
+  <div class="sub">From my heart to the birthday queen 👑</div>
+
+  <!-- ENVELOPE -->
+  <div class="envelope" id="env" onclick="openLetter()">
+    <div class="flap"></div>
+    <div class="tap">Tap to open your surprise 💌</div>
+  </div>
+
+  <!-- LETTER -->
+  <div class="letter" id="letter">
+    <h3>To My Birthday Princess 👑</h3>
+
+    <p>
+      My dearest birthday girl,<br><br>
+
+      Today marks another year of your incredible existence,
+      and I couldn’t be more grateful to celebrate it with you.
+      You bring so much joy, laughter, and love into my life.<br><br>
+
+      You deserve all the magic,
+      all the dreams,
+      and all the love this world has to offer.
+    </p>
+
+    <div class="sign">
+      Forever yours 💕
+    </div>
+
+    <a href="page3.html" class="btn">Continue it 💫</a>
+  </div>
+
+</div>
+
+<script>
+function openLetter(){
+  document.getElementById("env").classList.add("open");
+  setTimeout(()=>{
+    document.getElementById("letter").style.display="block";
+  },600);
+}
+</script>
+
+</body>
+</html>

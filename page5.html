@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catch the Hearts 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(#fff1f5,#ffe4ec);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.container{
+  width:90%;
+  max-width:380px;
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  position:relative;
+}
+
+h2{
+  color:#ff4d88;
+}
+
+.sub{
+  font-size:13px;
+  color:#777;
+  margin-bottom:10px;
+}
+
+.score{
+  font-size:16px;
+  margin-bottom:10px;
+  color:#ff4d88;
+  font-weight:bold;
+}
+
+/* GAME AREA */
+.game-area{
+  position:relative;
+  height:300px;
+  background:#fff7fb;
+  border-radius:15px;
+  border:2px dashed #ffd1e6;
+  overflow:hidden;
+}
+
+/* HEART */
+.heart{
+  position:absolute;
+  font-size:30px;
+  cursor:pointer;
+  animation:fall 4s linear;
+}
+
+@keyframes fall{
+  from{ top:-40px; }
+  to{ top:340px; }
+}
+
+/* WIN */
+.win{
+  display:none;
+  margin-top:15px;
+  color:#ff4d88;
+  font-weight:bold;
+}
+
+.btn{
+  display:none;
+  margin-top:15px;
+  padding:12px 30px;
+  background:#ff4d88;
+  color:#fff;
+  border:none;
+  border-radius:25px;
+  font-weight:bold;
+  font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Catch the Hearts 💖</h2>
+  <div class="sub">Tap the hearts and feel the love ✨</div>
+
+  <div class="score">Score: <span id="score">0</span>/10</div>
+
+  <div class="game-area" id="game"></div>
+
+  <div class="win" id="winText">🎉 You Win! So Much Love 💕</div>
+  <button class="btn" id="nextBtn" onclick="location.href='page6.html'">
+    Continue 💌
+  </button>
+</div>
+
+<script>
+const game = document.getElementById("game");
+const scoreEl = document.getElementById("score");
+const winText = document.getElementById("winText");
+const nextBtn = document.getElementById("nextBtn");
+
+let score = 0;
+
+/* SOUND EFFECT (safe) */
+function playSound(){
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.value = 800;
+  gain.gain.value = 0.1;
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 0.15);
+}
+
+/* CREATE HEART */
+function createHeart(){
+  if(score >= 10) return;
+
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💖";
+  heart.style.left = Math.random()*260 + "px";
+
+  heart.onclick = () => {
+    playSound();
+    score++;
+    scoreEl.innerText = score;
+    heart.remove();
+
+    if(score >= 10){
+      winText.style.display = "block";
+      nextBtn.style.display = "inline-block";
+    }
+  };
+
+  game.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),4000);
+}
+
+setInterval(createHeart, 800);
+</script>
+
+</body>
+</html>

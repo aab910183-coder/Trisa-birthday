@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Wishes 💝</title>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(#fff1f5,#ffe4ec);
+  font-family:Segoe UI,sans-serif;
+  display:flex;
+  justify-content:center;
+}
+
+.container{
+  width:90%;
+  max-width:380px;
+  padding:18px;
+}
+
+h2{
+  text-align:center;
+  color:#ff4d88;
+  margin-bottom:4px;
+}
+
+.sub{
+  text-align:center;
+  font-size:13px;
+  color:#777;
+  margin-bottom:15px;
+}
+
+.card{
+  perspective:1000px;
+  margin-bottom:15px;
+}
+
+.inner{
+  position:relative;
+  width:100%;
+  height:140px;
+  transition:transform 0.6s;
+  transform-style:preserve-3d;
+}
+
+.card.flip .inner{
+  transform:rotateY(180deg);
+}
+
+.front,.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:15px;
+  background:#fff;
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+}
+
+.front img{
+  width:80px;
+}
+
+.front span{
+  font-size:12px;
+  color:#999;
+  margin-top:8px;
+}
+
+.back{
+  transform:rotateY(180deg);
+  font-size:14px;
+  text-align:center;
+}
+
+.progress{
+  height:6px;
+  background:#ffd1de;
+  border-radius:5px;
+  overflow:hidden;
+  margin:12px 0;
+}
+
+.bar{
+  height:100%;
+  width:0%;
+  background:#ff4d88;
+}
+
+.final{
+  display:none;
+  text-align:center;
+  margin-top:15px;
+}
+
+.final button{
+  width:100%;
+  padding:12px;
+  background:#ff4d88;
+  color:#fff;
+  border:none;
+  border-radius:25px;
+  font-size:15px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Birthday Wishes Cards 🎁</h2>
+<div class="sub">Tap each card to reveal a birthday message</div>
+
+<audio id="flipSound" src="flip.mp3"></audio>
+
+<!-- CARD 1 -->
+<div class="card" onclick="flip(this)">
+  <div class="inner">
+    <div class="front">
+      <img src="kitty1.png">
+      <span>Tap to open</span>
+    </div>
+    <div class="back">
+      Happy Birthday to the one who makes the world feel a little brighter 🌷
+    </div>
+  </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="card" onclick="flip(this)">
+  <div class="inner">
+    <div class="front">
+      <img src="kitty2.png">
+      <span>Tap to open</span>
+    </div>
+    <div class="back">
+     Another year of becoming even more wonderful 🌸
+    </div>
+  </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card" onclick="flip(this)">
+  <div class="inner">
+    <div class="front">
+      <img src="kitty3.png">
+      <span>Tap to open</span>
+    </div>
+    <div class="back">
+      May your days be calm, happy, and full of soft smiles 💗
+    </div>
+  </div>
+</div>
+
+<div class="progress">
+  <div class="bar" id="bar"></div>
+</div>
+
+<div class="final" id="final">
+  <p style="color:#ff4d88;margin-bottom:8px;">
+    All Birthday Wishes Unlocked! 🎉
+  </p>
+  <button onclick="location.href='page9.html'">
+    Open Final Birthday Letter 💌
+  </button>
+</div>
+
+</div>
+
+<script>
+let opened = 0;
+const bar = document.getElementById("bar");
+const sound = document.getElementById("flipSound");
+
+function flip(card){
+  if(card.classList.contains("flip")) return;
+
+  card.classList.add("flip");
+  opened++;
+
+  sound.currentTime=0;
+  sound.play().catch(()=>{});
+
+  bar.style.width = (opened/3)*100 + "%";
+
+  if(opened===3){
+    document.getElementById("final").style.display="block";
+  }
+}
+</script>
+
+</body>
+</html>

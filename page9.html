@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Birthday Letter 💌</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI,sans-serif;
+  background:linear-gradient(#fff1f5,#ffe4ec);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.wrapper{
+  width:90%;
+  max-width:380px;
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  position:relative;
+  overflow:hidden;
+}
+
+h2{
+  text-align:center;
+  color:#ff4d88;
+  margin-bottom:4px;
+}
+
+.sub{
+  text-align:center;
+  font-size:13px;
+  color:#777;
+  margin-bottom:15px;
+}
+
+.letter{
+  background:#fff8fb;
+  border-radius:15px;
+  padding:18px;
+  font-size:14px;
+  color:#555;
+  line-height:1.5;
+}
+
+/* CORNER IMAGE */
+.corner-img{
+  position:absolute;
+  top:70px;
+  right:8px;
+  animation:float 2s infinite ease-in-out;
+}
+
+.corner-img img{
+  width:55px;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+
+.buttons{
+  margin-top:15px;
+  text-align:center;
+}
+
+.seal{
+  padding:12px 22px;
+  border:none;
+  border-radius:25px;
+  font-size:14px;
+  font-weight:bold;
+  color:#fff;
+  background:#ff6b8a;
+}
+
+/* FINAL OVERLAY */
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,0.97);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.envelope{
+  font-size:60px;
+  animation:pop 0.8s ease;
+}
+
+@keyframes pop{
+  0%{transform:scale(0);}
+  100%{transform:scale(1);}
+}
+
+.overlay h3{
+  color:#ff4d88;
+  margin:10px 0;
+}
+
+.overlay p{
+  font-size:14px;
+  color:#555;
+}
+
+/* EXPERIENCE AGAIN – LAST */
+.restart{
+  margin-top:25px;
+  padding:12px 25px;
+  background:#ff4d88;
+  color:#fff;
+  border-radius:25px;
+  font-weight:bold;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<h2>Final Birthday Letter 💖</h2>
+<div class="sub">A special message sealed with love 💕</div>
+
+<!-- CORNER IMAGE ONLY -->
+<div class="corner-img">
+  <img src="corner.gif">
+</div>
+
+<div class="letter">
+  <p><b>My dearest Trisa,</b></p>
+
+  <p>
+    May this new year bring you peace, happiness, and moments that gently make you smile.
+You deserve days filled with warmth, kindness, and everything that keeps your heart light.
+  </p>
+
+  <p>
+    Happy Birthday, My Love. Wishing you a truly beautiful year ahead 🎂✨
+  </p>
+</div>
+
+<div class="buttons">
+  <button class="seal" onclick="sealLetter()">Seal The Letter 💌</button>
+</div>
+
+<!-- LAST SCREEN -->
+<div class="overlay" id="overlay">
+  <div>
+    <div class="envelope">💌</div>
+    <h3>Birthday Letter Sealed with Love</h3>
+    <p>Forever Yours ❤️</p>
+
+    <!-- EXPERIENCE AGAIN AT LAST -->
+    <div class="restart" onclick="location.href='index.html'">
+      Experience Again 🔁
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function sealLetter(){
+  document.getElementById("overlay").style.display="flex";
+}
+</script>
+
+</body>
+</html>
